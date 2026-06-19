@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derm English</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#F8F8F6;--surface:#FFFFFF;--surface2:#F4F4F2;--surface3:#EBEBEB;
+  --text:#1A1A1A;--muted:#6B6B6B;--hint:#9B9B9B;--border:#E0E0DC;
+  --acc:#3C3489;--acc-light:#EEEDFE;--acc-mid:#534AB7;--acc-text:#26215C;
+  --green:#0F6E56;--green-light:#E1F5EE;--green-text:#04342C;
+  --amber:#854F0B;--amber-light:#FAEEDA;--amber-text:#412402;
+  --red:#A32D2D;--red-light:#FCEBEB;--red-text:#501313;
+  --pink:#9B2563;--pink-light:#FCEEF6;--pink-text:#5C1139;
+  --cyan:#0D6E8A;--cyan-light:#E1F4F9;--cyan-text:#043B4A;
+  --radius:10px;--radius-lg:14px;--radius-xl:18px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#111111;--surface:#1C1C1C;--surface2:#242424;--surface3:#2E2E2E;
+    --text:#F0F0F0;--muted:#A0A0A0;--hint:#606060;--border:#333333;
+    --acc:#7F77DD;--acc-light:#26215C;--acc-mid:#AFA9EC;--acc-text:#CECBF6;
+    --green:#1D9E75;--green-light:#04342C;--green-text:#9FE1CB;
+    --amber:#EF9F27;--amber-light:#412402;--amber-text:#FAC775;
+    --red:#E24B4A;--red-light:#501313;--red-text:#F7C1C1;
+    --pink:#D95FAA;--pink-light:#5C1139;--pink-text:#F7C5E5;
+    --cyan:#3AB5D5;--cyan-light:#043B4A;--cyan-text:#AAEAF8;
+  }
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+.app{max-width:720px;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}
+
+/* TOPBAR */
+.topbar{background:var(--surface);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.logo{font-size:16px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.logo-mark{width:30px;height:30px;background:var(--acc-light);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--acc)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.streak-pill{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--amber-text);background:var(--amber-light);padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
+.xp-pill{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500;color:var(--acc-text);background:var(--acc-light);padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
+
+/* SCREENS */
+.screen{display:none;padding:16px;flex:1}
+.screen.on{display:block}
+
+/* BOTTOM NAV */
+.bottomnav{background:var(--surface);border-top:1px solid var(--border);display:flex;padding:6px 0 8px;position:sticky;bottom:0;z-index:40}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:4px 0;border:none;background:none;color:var(--hint);font-size:10px;font-weight:500;transition:color .15s}
+.bn-item.on{color:var(--acc)}
+.bn-item i{font-size:22px}
+
+/* COMMON */
+.sec-label{font-size:11px;font-weight:600;color:var(--hint);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;margin-bottom:12px}
+.divider{height:1px;background:var(--border);margin:12px 0}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:var(--radius);font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:all .15s}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn.primary:hover{background:var(--acc-text);border-color:var(--acc-text)}
+.btn.success{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.pink{background:var(--pink);color:#fff;border-color:var(--pink)}
+.btn.cyan{background:var(--cyan);color:#fff;border-color:var(--cyan)}
+.btn.danger{color:var(--red);border-color:var(--red-light)}
+.btn.danger:hover{background:var(--red-light)}
+.btn.wide{width:100%;justify-content:center;margin-top:10px}
+.btn:disabled{opacity:.4;cursor:default;pointer-events:none}
+.btn-icon{width:34px;height:34px;padding:0;justify-content:center;border-radius:var(--radius)}
+.btn-sm{padding:6px 12px;font-size:12px}
+
+/* LEVEL / RANK */
+.level-bar-wrap{background:var(--surface3);border-radius:4px;height:8px;margin:6px 0}
+.level-bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--acc),var(--pink));transition:width .5s}
+.rank-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--acc-light);color:var(--acc-text);border:1px solid var(--acc-mid)}
+
+/* STATS */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.stat-n{font-size:24px;font-weight:600;color:var(--text)}
+.stat-l{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* CHAPTER CARDS */
+.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;margin-bottom:16px}
+.ch-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.ch-card:hover{border-color:var(--acc);transform:translateY(-1px)}
+.ch-tag{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;margin-bottom:8px}
+.t-blue{background:#E6F1FB;color:#0C447C}.t-green{background:#EAF3DE;color:#27500A}
+.t-purple{background:var(--acc-light);color:var(--acc-text)}.t-teal{background:#E1F5EE;color:#085041}
+.t-amber{background:var(--amber-light);color:var(--amber-text)}.t-gray{background:#F1EFE8;color:#444441}
+.t-pink{background:var(--pink-light);color:var(--pink-text)}.t-cyan{background:var(--cyan-light);color:var(--cyan-text)}
+.t-red{background:var(--red-light);color:var(--red-text)}
+.ch-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:3px}
+.ch-sub{font-size:12px;color:var(--muted)}
+.ch-bar-wrap{margin-top:10px;background:var(--surface3);border-radius:4px;height:4px}
+.ch-bar{height:4px;border-radius:4px;background:var(--acc);transition:width .4s}
+.ch-done{font-size:11px;color:var(--green);font-weight:500;float:right}
+
+/* HABIT */
+.habit-row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.h-day{width:38px;height:46px;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:500;gap:2px;border:1px solid var(--border);color:var(--muted)}
+.h-day.done{background:var(--acc-light);border-color:var(--acc-mid);color:var(--acc-text)}
+.h-day.today{border-color:var(--acc);color:var(--acc);font-weight:600}
+.h-day-n{font-size:14px;font-weight:500}
+
+/* LESSON */
+.tab-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:7px 14px;border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--muted);transition:all .15s}
+.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.lesson-sec .ls-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.hl{background:var(--acc-light);border-left:3px solid var(--acc-mid);border-radius:0 var(--radius) var(--radius) 0;padding:10px 13px;margin:8px 0;font-size:13px;color:var(--acc-text)}
+.tip{background:var(--amber-light);border:1px solid var(--border);border-radius:var(--radius);padding:10px 13px;margin:8px 0;font-size:13px;color:var(--amber-text)}
+.ok-box{background:var(--green-light);border:1px solid var(--border);border-radius:var(--radius);padding:10px 13px;margin:8px 0;font-size:13px;color:var(--green-text)}
+.info-box{background:var(--cyan-light);border:1px solid var(--border);border-radius:var(--radius);padding:10px 13px;margin:8px 0;font-size:13px;color:var(--cyan-text)}
+.vtable{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+.vtable th{background:var(--surface2);color:var(--text);padding:8px 10px;text-align:left;font-weight:500;border-bottom:1px solid var(--border);font-size:12px}
+.vtable td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text)}
+.vtable tr:last-child td{border-bottom:none}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vitem{background:var(--surface2);border-radius:var(--radius);padding:10px 12px}
+.ven{font-size:13px;font-weight:500;color:var(--text)}.vid{font-size:12px;color:var(--muted);margin-top:2px}
+.speak-btn{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;margin-top:4px;transition:all .15s}
+.speak-btn:hover{background:var(--acc-light);color:var(--acc);border-color:var(--acc-mid)}
+
+/* QUIZ */
+.qprog-wrap{background:var(--surface3);border-radius:4px;height:6px;margin-bottom:6px}
+.qprog-bar{height:6px;border-radius:4px;background:var(--acc);transition:width .3s}
+.qctr{font-size:12px;color:var(--muted);margin-bottom:14px}
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px}
+.quiz-q{font-size:16px;font-weight:500;color:var(--text);margin-bottom:16px;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qopt{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;cursor:pointer;font-size:13px;color:var(--text);text-align:center;transition:all .15s;line-height:1.4}
+.qopt:hover{border-color:var(--acc);color:var(--acc)}
+.qopt.correct{background:var(--green-light);border-color:var(--green);color:var(--green-text)}
+.qopt.wrong{background:var(--red-light);border-color:var(--red);color:var(--red-text)}
+.qopt.off{pointer-events:none}
+.qfb{margin-top:12px;padding:10px 14px;border-radius:var(--radius);font-size:13px;font-weight:500;display:none}
+.qfb.show{display:block}
+.qfb.ok{background:var(--green-light);color:var(--green-text)}
+.qfb.fail{background:var(--red-light);color:var(--red-text)}
+.qnext{display:none;margin-top:10px;justify-content:center}
+.qnext.show{display:flex}
+.result-wrap{text-align:center;padding:30px 16px}
+.result-score{font-size:42px;font-weight:600;color:var(--text)}
+.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+
+/* FLASHCARD */
+.fc-container{perspective:1000px;margin:20px 0}
+.fc-inner{position:relative;width:100%;height:200px;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--radius-xl);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:1px solid var(--border)}
+.fc-front{background:var(--acc);color:#fff}
+.fc-back{background:var(--surface);transform:rotateY(180deg)}
+.fc-word{font-size:28px;font-weight:600;margin-bottom:8px}
+.fc-hint{font-size:13px;opacity:.75}
+.fc-translation{font-size:22px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.fc-example{font-size:13px;color:var(--muted);font-style:italic;text-align:center}
+.fc-nav{display:flex;align-items:center;justify-content:space-between;margin-top:12px;gap:10px}
+.fc-counter{font-size:13px;color:var(--muted);text-align:center;flex:1}
+.fc-rating{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.fc-tap-hint{font-size:11px;color:var(--hint);text-align:center;margin-top:6px}
+
+/* NOTES */
+.notes-toolbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.notes-toolbar input[type=text]{flex:1;min-width:140px;padding:8px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px}
+.notes-toolbar input[type=text]:focus{outline:none;border-color:var(--acc)}
+.note-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .15s}
+.note-card:hover{border-color:var(--acc-mid)}
+.note-card.expanded{border-color:var(--acc)}
+.note-meta{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.note-tag{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px}
+.note-date{font-size:11px;color:var(--hint);margin-left:auto}
+.note-title{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+.note-preview{font-size:12px;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.note-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.note-card.expanded .note-body{display:block}
+.note-actions{display:flex;gap:6px;margin-top:10px}
+.note-content-edit{width:100%;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);color:var(--text);font-size:13px;padding:10px;line-height:1.6;resize:vertical;min-height:100px;font-family:inherit}
+.note-content-edit:focus{outline:none;border-color:var(--acc)}
+.note-empty{text-align:center;padding:40px 16px;color:var(--muted);font-size:13px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:16px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-xl);padding:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:14px}
+.form-group{margin-bottom:12px}
+.form-label{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px;display:block}
+.form-input{width:100%;padding:9px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:13px;font-family:inherit}
+.form-input:focus{outline:none;border-color:var(--acc)}
+textarea.form-input{resize:vertical;min-height:120px;line-height:1.6}
+select.form-input{cursor:pointer}
+.form-row{display:flex;gap:8px;margin-top:12px}
+
+/* PROGRESS */
+.prog-ch{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;margin-bottom:10px}
+.prog-bar-wrap{background:var(--surface3);border-radius:4px;height:6px;margin:6px 0}
+.prog-bar{height:6px;border-radius:4px;background:var(--acc);transition:width .5s}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.cal-d{aspect-ratio:1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;background:var(--surface2);color:var(--muted)}
+.cal-d.done{background:var(--acc-light);color:var(--acc-text)}
+.cal-d.today{border:1.5px solid var(--acc);color:var(--acc)}
+.badge-grid{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.bdg{display:flex;align-items:center;gap:6px;font-size:12px;padding:7px 12px;border-radius:var(--radius);border:1px solid var(--border);color:var(--muted);background:var(--surface)}
+.bdg.earned{background:var(--amber-light);border-color:var(--border);color:var(--amber-text)}
+
+/* TIMER */
+.study-timer{display:flex;align-items:center;gap:10px;background:var(--surface2);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;border:1px solid var(--border)}
+.timer-display{font-size:20px;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;min-width:52px}
+.timer-label{font-size:12px;color:var(--muted);flex:1}
+
+/* DAILY QUOTE */
+.quote-card{background:linear-gradient(135deg,var(--acc),var(--acc-mid));border-radius:var(--radius-lg);padding:18px;margin-bottom:16px;color:#fff}
+.quote-text{font-size:14px;line-height:1.6;font-style:italic;margin-bottom:6px}
+.quote-src{font-size:11px;opacity:.75}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;padding:10px 20px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:opacity .3s;z-index:999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1}
+
+/* SEARCH */
+.vocab-search{width:100%;padding:9px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;margin-bottom:14px}
+.vocab-search:focus{outline:none;border-color:var(--acc)}
+.vocab-item{display:flex;align-items:center;padding:10px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);margin-bottom:8px;gap:10px}
+.vocab-en{font-size:14px;font-weight:500;color:var(--text);flex:1}
+.vocab-id{font-size:13px;color:var(--muted);flex:1}
+.vocab-cat{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- NOTE MODAL -->
+<div class="modal-overlay" id="note-modal">
+  <div class="modal">
+    <div class="modal-title" id="modal-title">Catatan Baru</div>
+    <div class="form-group">
+      <label class="form-label">Judul</label>
+      <input class="form-input" id="note-title-input" type="text" placeholder="Judul catatan...">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bab (opsional)</label>
+      <select class="form-input" id="note-bab-select">
+        <option value="">Umum</option>
+        <option value="1">Bab 1 — Alphabet & Phonics</option>
+        <option value="2">Bab 2 — Numbers & Greetings</option>
+        <option value="3">Bab 3 — To Be</option>
+        <option value="4">Bab 4 — Pronouns</option>
+        <option value="5">Bab 5 — Singular vs Plural</option>
+        <option value="6">Bab 6 — Common Verbs</option>
+        <option value="7">Bab 7 — Present Tenses</option>
+        <option value="8">Bab 8 — Everyday Vocabulary</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Isi catatan</label>
+      <textarea class="form-input" id="note-content-input" placeholder="Tulis catatan, vocab, atau hal penting..."></textarea>
+    </div>
+    <div class="form-row">
+      <button class="btn wide primary" onclick="saveNote()" style="margin-top:0"><i class="ti ti-device-floppy"></i> Simpan</button>
+      <button class="btn wide" onclick="closeModal()" style="margin-top:0"><i class="ti ti-x"></i> Batal</button>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-mark"><i class="ti ti-book" style="font-size:16px" aria-hidden="true"></i></div>
+    Derm English
+  </div>
+  <div class="topbar-right">
+    <div class="xp-pill" id="nav-xp"><i class="ti ti-star" style="font-size:14px"></i> <span id="xp-nav">0</span> XP</div>
+    <div class="streak-pill" id="nav-streak"><i class="ti ti-flame" style="font-size:15px" aria-hidden="true"></i> <span id="streak-num">0</span></div>
+  </div>
+</div>
+
+<!-- HOME -->
+<div id="screen-home" class="screen on">
+  <div id="daily-quote"></div>
+
+  <div class="card" style="margin-bottom:12px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <div>
+        <span class="rank-badge" id="rank-badge"><i class="ti ti-medal"></i> Pemula</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted)">Level <span id="level-num">1</span></div>
+    </div>
+    <div class="level-bar-wrap"><div class="level-bar" id="level-bar" style="width:0%"></div></div>
+    <div style="font-size:11px;color:var(--hint);margin-top:3px"><span id="level-xp-cur">0</span> / <span id="level-xp-max">100</span> XP ke level berikutnya</div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat"><div class="stat-n" id="s-streak">0</div><div class="stat-l">🔥 Streak</div></div>
+    <div class="stat"><div class="stat-n" id="s-xp">0</div><div class="stat-l">⭐ Total XP</div></div>
+    <div class="stat"><div class="stat-n" id="s-done">0/8</div><div class="stat-l">📖 Bab Selesai</div></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-label">Habit Tracker Minggu Ini</div>
+    <div class="habit-row" id="habit-row"></div>
+    <button class="btn primary wide" id="checkin-btn" onclick="doCheckIn()">
+      <i class="ti ti-check"></i> Check-in Hari Ini (+10 XP)
+    </button>
+  </div>
+
+  <div class="sec-label">Materi Bab</div>
+  <div class="ch-grid" id="ch-grid"></div>
+</div>
+
+<!-- LEARN -->
+<div id="screen-learn" class="screen">
+  <button class="btn" onclick="nav('home')" style="margin-bottom:14px"><i class="ti ti-arrow-left"></i> Kembali</button>
+  <div style="margin-bottom:14px">
+    <div style="font-size:18px;font-weight:500;color:var(--text)" id="lesson-title">—</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:3px" id="lesson-sub"></div>
+  </div>
+  <div class="study-timer">
+    <i class="ti ti-clock" style="color:var(--acc)"></i>
+    <div class="timer-label">Waktu belajar sesi ini</div>
+    <div class="timer-display" id="study-timer-disp">0:00</div>
+    <button class="btn btn-sm btn-icon" onclick="toggleTimer()" id="timer-btn" title="Start/Pause"><i class="ti ti-player-play"></i></button>
+  </div>
+  <div class="tab-row" id="lesson-tabs"></div>
+  <div id="lesson-body"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn primary" onclick="markDone()"><i class="ti ti-circle-check"></i> Selesai (+50 XP)</button>
+    <button class="btn success" onclick="goQuizFromLearn()"><i class="ti ti-brain"></i> Langsung Kuis</button>
+    <button class="btn cyan" onclick="goFlashcardFromLearn()"><i class="ti ti-cards"></i> Flashcard</button>
+    <button class="btn pink" onclick="goListenFromLearn()"><i class="ti ti-headphones"></i> Listening</button>
+    <button class="btn" onclick="openNoteFromLearn()"><i class="ti ti-pencil"></i> Catat</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" class="screen">
+  <div style="margin-bottom:14px">
+    <div style="font-size:18px;font-weight:500;color:var(--text);margin-bottom:4px">Mini Kuis</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px" id="quiz-sub">Pilih bab di bawah</div>
+    <div class="tab-row" id="quiz-ch-btns"></div>
+  </div>
+  <div class="qprog-wrap"><div class="qprog-bar" id="qbar" style="width:0%"></div></div>
+  <div class="qctr" id="qctr"></div>
+  <div id="quiz-area"></div>
+</div>
+
+<!-- FLASHCARD -->
+<div id="screen-flash" class="screen">
+  <button class="btn" onclick="nav('home')" style="margin-bottom:14px"><i class="ti ti-arrow-left"></i> Kembali</button>
+  <div style="font-size:18px;font-weight:500;color:var(--text);margin-bottom:4px">Flashcard Vocab</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Klik kartu untuk lihat artinya</div>
+  <div class="tab-row" id="fc-ch-btns"></div>
+  <div id="fc-area">
+    <div style="text-align:center;padding:40px;color:var(--muted);font-size:13px">Pilih bab untuk mulai flashcard</div>
+  </div>
+</div>
+
+<!-- LISTENING QUIZ -->
+<div id="screen-listen" class="screen">
+  <button class="btn" onclick="nav('home')" style="margin-bottom:14px"><i class="ti ti-arrow-left"></i> Kembali</button>
+  <div style="font-size:18px;font-weight:500;color:var(--text);margin-bottom:4px">Listening Quiz 🎧</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Dengar audio lalu pilih jawaban yang tepat</div>
+  <div class="tab-row" id="lq-ch-btns"></div>
+  <div class="qprog-wrap"><div class="qprog-bar" id="lqbar" style="width:0%"></div></div>
+  <div class="qctr" id="lqctr"></div>
+  <div id="lq-area">
+    <div style="text-align:center;padding:40px;color:var(--muted);font-size:13px">Pilih bab untuk mulai listening quiz</div>
+  </div>
+</div>
+
+<!-- VOCAB SEARCH -->
+<div id="screen-vocab" class="screen">
+  <div style="font-size:18px;font-weight:500;color:var(--text);margin-bottom:4px">Kamus 200+ Kata</div>
+  <div style="font-size:13px;color:var(--muted);margin-bottom:14px">Cari kata bahasa Inggris — bisa cari bahasa Indonesia juga!</div>
+  <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+    <input type="text" class="vocab-search" id="vocab-search-input" placeholder="Cari: run, makan, happy..." oninput="renderVocabSearch()" style="flex:1;min-width:150px;margin-bottom:0">
+    <select id="vocab-cat-filter" onchange="renderVocabSearch()" style="padding:9px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;cursor:pointer">
+      <option value="">Semua</option>
+      <option value="verb">Kata Kerja</option>
+      <option value="adj">Kata Sifat</option>
+      <option value="noun">Kata Benda</option>
+      <option value="adv">Kata Keterangan</option>
+      <option value="time">Waktu</option>
+      <option value="phrase">Ungkapan</option>
+    </select>
+  </div>
+  <div id="vocab-count" style="font-size:12px;color:var(--muted);margin-bottom:10px"></div>
+  <div id="vocab-results"></div>
+</div>
+
+<!-- NOTES -->
+<div id="screen-notes" class="screen">
+  <div class="notes-toolbar">
+    <div style="font-size:18px;font-weight:500;color:var(--text);margin-right:4px">Catatan</div>
+    <input type="text" id="note-search" placeholder="Cari catatan..." oninput="renderNotes()" style="flex:1;padding:8px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px">
+    <select id="note-filter" onchange="renderNotes()" style="padding:8px 10px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;cursor:pointer">
+      <option value="">Semua</option>
+      <option value="">Umum</option>
+      <option value="1">Bab 1</option>
+      <option value="2">Bab 2</option>
+      <option value="3">Bab 3</option>
+      <option value="4">Bab 4</option>
+      <option value="5">Bab 5</option>
+      <option value="6">Bab 6</option>
+      <option value="7">Bab 7</option>
+      <option value="8">Bab 8</option>
+    </select>
+    <button class="btn primary" onclick="openNewNote()"><i class="ti ti-plus"></i> Baru</button>
+  </div>
+  <div id="notes-list"></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="screen-progress" class="screen">
+  <div style="font-size:18px;font-weight:500;color:var(--text);margin-bottom:14px">Progress Kamu</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="sec-label">Level & Rank</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <span class="rank-badge" id="rank-badge-prog"><i class="ti ti-medal"></i> Pemula</span>
+      <div style="font-size:14px;font-weight:500;color:var(--text)">Level <span id="prog-level">1</span></div>
+    </div>
+    <div class="level-bar-wrap"><div class="level-bar" id="prog-level-bar" style="width:0%"></div></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:4px">Total XP: <span id="prog-total-xp">0</span></div>
+  </div>
+  <div id="prog-ch-list"></div>
+  <div class="card">
+    <div class="sec-label">Kalender 30 hari</div>
+    <div class="cal-grid" id="cal-grid"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="sec-label">Pencapaian</div>
+    <div class="badge-grid" id="badge-grid"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
+    <div class="sec-label">Statistik Belajar</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="stat"><div class="stat-n" id="stat-total-time">0m</div><div class="stat-l">Total Belajar</div></div>
+      <div class="stat"><div class="stat-n" id="stat-quiz-done">0</div><div class="stat-l">Kuis Dikerjakan</div></div>
+      <div class="stat"><div class="stat-n" id="stat-fc-done">0</div><div class="stat-l">Flashcard Dilihat</div></div>
+      <div class="stat"><div class="stat-n" id="stat-notes">0</div><div class="stat-l">Catatan Dibuat</div></div>
+    </div>
+  </div>
+  <button class="btn danger" style="margin-top:16px" onclick="if(confirm('Reset semua data?'))resetData()">
+    <i class="ti ti-trash"></i> Reset Data
+  </button>
+</div>
+
+<div class="bottomnav">
+  <button class="bn-item on" id="bn-home" onclick="nav('home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+  <button class="bn-item" id="bn-learn" onclick="nav('learn')"><i class="ti ti-book" aria-hidden="true"></i>Belajar</button>
+  <button class="bn-item" id="bn-quiz" onclick="nav('quiz')"><i class="ti ti-brain" aria-hidden="true"></i>Kuis</button>
+  <button class="bn-item" id="bn-listen" onclick="nav('listen')"><i class="ti ti-headphones" aria-hidden="true"></i>Listening</button>
+  <button class="bn-item" id="bn-flash" onclick="nav('flash')"><i class="ti ti-cards" aria-hidden="true"></i>Flashcard</button>
+  <button class="bn-item" id="bn-vocab" onclick="nav('vocab')"><i class="ti ti-search" aria-hidden="true"></i>Kamus</button>
+  <button class="bn-item" id="bn-notes" onclick="nav('notes')"><i class="ti ti-notes" aria-hidden="true"></i>Catatan</button>
+  <button class="bn-item" id="bn-progress" onclick="nav('progress')"><i class="ti ti-chart-bar" aria-hidden="true"></i>Progress</button>
+</div>
+</div>
+
+<script>
+// ==================== DATA ====================
+const CHAPTERS=[
+  {id:1,title:'The Alphabet & Phonics',sub:'DNA of English',tag:'t-blue',
+   sections:['Kenapa Belajar?','Huruf Vokal','Konsonan Unik','Tips Hafal'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-dna"></i>Kenapa belajar alfabet?</div>
+     <div class="hl">Alfabet adalah identitas bahasa Inggris. Cara baca yang benar = pronunciation lebih pro.</div>
+     <p style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6">Di dunia kerja, mengeja nama atau email tanpa terbata-bata langsung meningkatkan kesan profesional. Orang yang bisa menyebut huruf dengan benar lebih dipercaya di meeting internasional.</p>
+     <div class="tip"><i class="ti ti-bulb"></i> Putar lagu ABC 2x lebih cepat untuk melatih refleks otak.</div>
+     <div class="info-box"><i class="ti ti-volume"></i> Klik tombol 🔊 di setiap kata untuk dengar pelafalannya!</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-letter-a"></i>Bunyi huruf vokal (long sound)</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">A = /Eim/</div><div class="vid">seperti kata "Name"</div><button class="speak-btn" onclick="speak('A, Eim, Name')">🔊 Dengar</button></div>
+       <div class="vitem"><div class="ven">E = /Ii/</div><div class="vid">panjang seperti "See"</div><button class="speak-btn" onclick="speak('E, Ee, See')">🔊 Dengar</button></div>
+       <div class="vitem"><div class="ven">I = /Ai/</div><div class="vid">seperti kata "Ice"</div><button class="speak-btn" onclick="speak('I, Ai, Ice')">🔊 Dengar</button></div>
+       <div class="vitem"><div class="ven">O = /Ou/</div><div class="vid">mulut bulat, "Ouu"</div><button class="speak-btn" onclick="speak('O, Oh, Open')">🔊 Dengar</button></div>
+       <div class="vitem"><div class="ven">U = /Yuu/</div><div class="vid">suara kecil "Yuh"</div><button class="speak-btn" onclick="speak('U, You, Unicorn')">🔊 Dengar</button></div>
+     </div>
+     <div class="tip"><i class="ti ti-eye"></i> Latihan di depan kaca untuk B, P, V, F — cek gerakan mulut.</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-letters-case"></i>Konsonan yang sering salah</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Huruf</th><th>Dibaca</th><th>Tips</th><th>Dengar</th></tr>
+       <tr><td>H</td><td>(Eich)</td><td>Seperti bersin tertahan</td><td><button class="speak-btn" onclick="speak('H, Eich')">🔊</button></td></tr>
+       <tr><td>J</td><td>(Jei)</td><td>Seperti nama "Jay"</td><td><button class="speak-btn" onclick="speak('J, Jay')">🔊</button></td></tr>
+       <tr><td>Q</td><td>(Kyuu)</td><td>Seperti kata "Queue"</td><td><button class="speak-btn" onclick="speak('Q, Cue')">🔊</button></td></tr>
+       <tr><td>R</td><td>(Ar)</td><td>Jangan terlalu getar</td><td><button class="speak-btn" onclick="speak('R, Ar')">🔊</button></td></tr>
+       <tr><td>W</td><td>(Dabelyuu)</td><td>Double-U</td><td><button class="speak-btn" onclick="speak('W, Double You')">🔊</button></td></tr>
+       <tr><td>Y</td><td>(Wai)</td><td>Seperti kata "Why"</td><td><button class="speak-btn" onclick="speak('Y, Why')">🔊</button></td></tr>
+     </table></div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-bulb"></i>Tips hafal cepat</div>
+     <div class="hl">SH = Shoes (halus), CH = Chair (bersin kecil), TH punya 2 suara: "The" vs "Think"</div>
+     <div class="ok-box"><i class="ti ti-body-scan"></i> Physical Memory: Saat mengeja A angkat tangan, B tepuk pundak. Gerakan tubuh memperkuat hafalan.</div>
+     <div class="tip">🗣️ Latih setiap hari: eja nama lengkap kamu dalam bahasa Inggris sampai lancar tanpa pikir!</div></div>`
+   ]},
+  {id:2,title:'Numbers & Greetings',sub:'Small Talk, Big Impression',tag:'t-green',
+   sections:['Salam Waktu','How Are You','Angka 1–20','Angka 21–99'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-clock"></i>Salam berdasarkan waktu</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Waktu</th><th>Sapaan</th><th>Cara baca</th><th>Dengar</th></tr>
+       <tr><td>00.00–11.59</td><td>Good morning</td><td>Gud mor-ning</td><td><button class="speak-btn" onclick="speak('Good morning')">🔊</button></td></tr>
+       <tr><td>12.00–17.59</td><td>Good afternoon</td><td>Gud af-ter-nuun</td><td><button class="speak-btn" onclick="speak('Good afternoon')">🔊</button></td></tr>
+       <tr><td>18.00–malam</td><td>Good evening</td><td>Gud iiv-ning</td><td><button class="speak-btn" onclick="speak('Good evening')">🔊</button></td></tr>
+       <tr><td>Mau tidur</td><td>Good night</td><td>Gud nait</td><td><button class="speak-btn" onclick="speak('Good night')">🔊</button></td></tr>
+     </table></div>
+     <div class="tip"><i class="ti ti-alert-triangle"></i> Good night hanya untuk pamitan sebelum tidur, bukan sapaan.</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-message"></i>Variasi "How are you"</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Kalimat</th><th>Level</th><th>Dengar</th></tr>
+       <tr><td>How are you?</td><td>Formal</td><td><button class="speak-btn" onclick="speak('How are you?')">🔊</button></td></tr>
+       <tr><td>How's it going?</td><td>Santai</td><td><button class="speak-btn" onclick="speak('How is it going?')">🔊</button></td></tr>
+       <tr><td>What's up?</td><td>Akrab</td><td><button class="speak-btn" onclick="speak('What is up?')">🔊</button></td></tr>
+       <tr><td>How have you been?</td><td>Teman lama</td><td><button class="speak-btn" onclick="speak('How have you been?')">🔊</button></td></tr>
+     </table></div>
+     <div class="hl">Pilih sapaan sesuai konteks — jangan selalu pakai "How are you?" saja.</div>
+     <div class="ok-box">Jawaban standar: "I'm fine, thank you!" / "I'm doing great!" / "Not bad, thanks!"</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-number"></i>Angka 1–20 (zona bahaya)</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">11 = Eleven</div><div class="vid">I-lev-en, bukan "One-one"</div><button class="speak-btn" onclick="speak('Eleven')">🔊</button></div>
+       <div class="vitem"><div class="ven">12 = Twelve</div><div class="vid">Twelf — satu kata</div><button class="speak-btn" onclick="speak('Twelve')">🔊</button></div>
+       <div class="vitem"><div class="ven">13 = Thirteen</div><div class="vid">Sor-TEEN, tekan akhir</div><button class="speak-btn" onclick="speak('Thirteen')">🔊</button></div>
+       <div class="vitem"><div class="ven">15 = Fifteen</div><div class="vid">Fif-TEEN bukan Five-teen</div><button class="speak-btn" onclick="speak('Fifteen')">🔊</button></div>
+       <div class="vitem"><div class="ven">20 = Twenty</div><div class="vid">Twen-ti, akhiran -ty</div><button class="speak-btn" onclick="speak('Twenty')">🔊</button></div>
+     </div>
+     <div class="tip"><i class="ti ti-alert-circle"></i> 14 = suara N akhir jelas naik. 40 = suara pendek, nada turun.</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-building-factory"></i>Angka 21–99 (sistem LEGO)</div>
+     <div class="hl">Puluhan + Satuan: 21 = Twenty-one, 35 = Thirty-five, 99 = Ninety-nine</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">21 = Twenty-one</div><div class="vid"></div><button class="speak-btn" onclick="speak('twenty one')">🔊</button></div>
+       <div class="vitem"><div class="ven">35 = Thirty-five</div><div class="vid"></div><button class="speak-btn" onclick="speak('thirty five')">🔊</button></div>
+       <div class="vitem"><div class="ven">50 = Fifty</div><div class="vid">bukan "Fivety"</div><button class="speak-btn" onclick="speak('fifty')">🔊</button></div>
+       <div class="vitem"><div class="ven">99 = Ninety-nine</div><div class="vid"></div><button class="speak-btn" onclick="speak('ninety nine')">🔊</button></div>
+     </div>
+     <div class="ok-box"><i class="ti ti-phone"></i> Nomor HP disebut satu per satu: 0812 = Zero-eight-one-two <button class="speak-btn" onclick="speak('zero eight one two')">🔊</button></div></div>`
+   ]},
+  {id:3,title:'To Be (Am, Is, Are)',sub:'Si Jembatan Penghubung Kalimat',tag:'t-purple',
+   sections:['Apa itu To Be?','Pasangan Subjek','3 Fungsi','Latihan'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-link"></i>Apa itu To Be?</div>
+     <div class="hl">To Be adalah kata kerja bantu yang menghubungkan Subjek dengan Keterangan (Sifat, Pekerjaan, atau Tempat).</div>
+     <p style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6">Subjek dan To Be seperti pasangan yang tidak boleh dipisah. Harus pas!</p>
+     <div class="info-box">To Be dalam bentuk negatif: am not / is not (isn't) / are not (aren't)</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-users"></i>Pasangan subjek + To Be</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Subjek</th><th>To Be</th><th>Contoh</th><th>Dengar</th></tr>
+       <tr><td>I</td><td><strong>am</strong></td><td>I am a student.</td><td><button class="speak-btn" onclick="speak('I am a student')">🔊</button></td></tr>
+       <tr><td>You</td><td><strong>are</strong></td><td>You are smart.</td><td><button class="speak-btn" onclick="speak('You are smart')">🔊</button></td></tr>
+       <tr><td>He / She / It</td><td><strong>is</strong></td><td>She is happy.</td><td><button class="speak-btn" onclick="speak('She is happy')">🔊</button></td></tr>
+       <tr><td>We / They</td><td><strong>are</strong></td><td>They are friends.</td><td><button class="speak-btn" onclick="speak('They are friends')">🔊</button></td></tr>
+     </table></div>
+     <div class="tip"><i class="ti ti-bulb"></i> Rumus Jomblo: sendirian (He/She/It/nama) = IS. Kecuali I — spesial pakai AM.</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-list"></i>3 Fungsi To Be</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">Sifat/Kondisi</div><div class="vid">She is beautiful.</div><button class="speak-btn" onclick="speak('She is beautiful')">🔊</button></div>
+       <div class="vitem"><div class="ven">Pekerjaan</div><div class="vid">He is a doctor.</div><button class="speak-btn" onclick="speak('He is a doctor')">🔊</button></div>
+       <div class="vitem"><div class="ven">Lokasi/Tempat</div><div class="vid">We are at home.</div><button class="speak-btn" onclick="speak('We are at home')">🔊</button></div>
+       <div class="vitem"><div class="ven">Keadaan berlangsung</div><div class="vid">It is raining.</div><button class="speak-btn" onclick="speak('It is raining')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-pencil"></i>Latihan fill in</div>
+     <div class="ok-box">She ___ my teacher. → <strong>is</strong> <button class="speak-btn" onclick="speak('She is my teacher')">🔊</button><br>We ___ best friends. → <strong>are</strong> <button class="speak-btn" onclick="speak('We are best friends')">🔊</button><br>I ___ twenty years old. → <strong>am</strong> <button class="speak-btn" onclick="speak('I am twenty years old')">🔊</button><br>It ___ raining. → <strong>is</strong> <button class="speak-btn" onclick="speak('It is raining')">🔊</button></div></div>`
+   ]},
+  {id:4,title:'Pronouns (Kata Ganti)',sub:'Ganti Nama Biar Natural',tag:'t-teal',
+   sections:['Apa itu Pronouns?','Subject','Object','Tips Praktis'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-replace"></i>Apa itu Pronouns?</div>
+     <div class="hl">Pronouns menggantikan nama orang atau benda agar kalimat tidak berulang.</div>
+     <div class="tip"><i class="ti ti-bulb"></i> Tanpa: "I met Budi. Budi is happy." — Dengan: "I met Budi. He is happy." Jauh lebih natural.</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-arrow-up-right"></i>Subject pronouns</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">I</div><div class="vid">Saya (selalu kapital)</div><button class="speak-btn" onclick="speak('I')">🔊</button></div>
+       <div class="vitem"><div class="ven">You</div><div class="vid">Kamu / Kalian</div><button class="speak-btn" onclick="speak('You')">🔊</button></div>
+       <div class="vitem"><div class="ven">He</div><div class="vid">Dia (laki-laki)</div><button class="speak-btn" onclick="speak('He')">🔊</button></div>
+       <div class="vitem"><div class="ven">She</div><div class="vid">Dia (perempuan)</div><button class="speak-btn" onclick="speak('She')">🔊</button></div>
+       <div class="vitem"><div class="ven">It</div><div class="vid">Itu (benda/hewan)</div><button class="speak-btn" onclick="speak('It')">🔊</button></div>
+       <div class="vitem"><div class="ven">We / They</div><div class="vid">Kami / Mereka</div><button class="speak-btn" onclick="speak('We, They')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-arrow-down-right"></i>Object pronouns</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Subject</th><th>Object</th><th>Contoh</th><th>Dengar</th></tr>
+       <tr><td>I</td><td>Me</td><td>Give it to me.</td><td><button class="speak-btn" onclick="speak('Give it to me')">🔊</button></td></tr>
+       <tr><td>He</td><td>Him</td><td>I saw him.</td><td><button class="speak-btn" onclick="speak('I saw him')">🔊</button></td></tr>
+       <tr><td>She</td><td>Her</td><td>I called her.</td><td><button class="speak-btn" onclick="speak('I called her')">🔊</button></td></tr>
+       <tr><td>We</td><td>Us</td><td>Join us!</td><td><button class="speak-btn" onclick="speak('Join us')">🔊</button></td></tr>
+       <tr><td>They</td><td>Them</td><td>I like them.</td><td><button class="speak-btn" onclick="speak('I like them')">🔊</button></td></tr>
+     </table></div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-bulb"></i>Tips praktis</div>
+     <div class="hl">Tunjuk diri = I (subjek), kena jitakan = Me (objek). Tunjuk teman cowok = He, kasih hadiah = Him.</div>
+     <div class="ok-box">Ganti: "The pizza is delicious!" → <strong>It</strong> is delicious! <button class="speak-btn" onclick="speak('It is delicious')">🔊</button><br>"I saw Budi." → I saw <strong>him</strong>. <button class="speak-btn" onclick="speak('I saw him')">🔊</button></div></div>`
+   ]},
+  {id:5,title:'Singular vs Plural',sub:'Satu atau Banyak?',tag:'t-amber',
+   sections:['Aturan +S','Akhiran Khusus','Irregular','Penerapan'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-stack"></i>Aturan dasar +S</div>
+     <div class="hl">Jumlah lebih dari satu = kata benda ganti kostum. "I have two book" salah — harusnya "I have two books".</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">book → books</div><div class="vid">Tambah S</div><button class="speak-btn" onclick="speak('book, books')">🔊</button></div>
+       <div class="vitem"><div class="ven">cat → cats</div><div class="vid">Tambah S</div><button class="speak-btn" onclick="speak('cat, cats')">🔊</button></div>
+       <div class="vitem"><div class="ven">pen → pens</div><div class="vid">Tambah S</div><button class="speak-btn" onclick="speak('pen, pens')">🔊</button></div>
+       <div class="vitem"><div class="ven">bag → bags</div><div class="vid">Tambah S</div><button class="speak-btn" onclick="speak('bag, bags')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-plus"></i>Akhiran khusus (+ES & variasi)</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Akhiran</th><th>Singular</th><th>Plural</th></tr>
+       <tr><td>-s/-sh/-ch/-x</td><td>Bus, Dish, Watch</td><td>Buses, Dishes, Watches</td></tr>
+       <tr><td>-y → ies</td><td>Baby, Lady</td><td>Babies, Ladies</td></tr>
+       <tr><td>-f → ves</td><td>Leaf, Knife</td><td>Leaves, Knives</td></tr>
+     </table></div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-alert-triangle"></i>Irregular (tidak beraturan)</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">Woman → Women</div><div class="vid">Baca: "Wi-min"</div><button class="speak-btn" onclick="speak('woman, women')">🔊</button></div>
+       <div class="vitem"><div class="ven">Child → Children</div><div class="vid">Bukan Childs!</div><button class="speak-btn" onclick="speak('child, children')">🔊</button></div>
+       <div class="vitem"><div class="ven">Tooth → Teeth</div><div class="vid">Gigi banyak</div><button class="speak-btn" onclick="speak('tooth, teeth')">🔊</button></div>
+       <div class="vitem"><div class="ven">Foot → Feet</div><div class="vid">Sepasang kaki</div><button class="speak-btn" onclick="speak('foot, feet')">🔊</button></div>
+       <div class="vitem"><div class="ven">Mouse → Mice</div><div class="vid">Banyak tikus</div><button class="speak-btn" onclick="speak('mouse, mice')">🔊</button></div>
+       <div class="vitem"><div class="ven">Fish → Fish</div><div class="vid">Tidak berubah!</div><button class="speak-btn" onclick="speak('fish, fish')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-briefcase"></i>Penerapan profesional</div>
+     <div class="ok-box">Di kantor: "I have many tasks" bukan "task". <button class="speak-btn" onclick="speak('I have many tasks')">🔊</button></div>
+     <div class="tip"><i class="ti ti-help"></i> Quick test: Key→? / Potato→? / Man→? / Sheep→?<br>Jawaban: Keys / Potatoes / Men / Sheep</div></div>`
+   ]},
+  {id:6,title:'Common Verbs',sub:'Kata Kerja Paling Sering Dipakai',tag:'t-pink',
+   sections:['Apa itu Verb?','Verb Sehari-hari','Verb di Kantor','Kalimat Lengkap'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-run"></i>Apa itu Verb (Kata Kerja)?</div>
+     <div class="hl">Verb adalah kata aksi atau kondisi dalam kalimat. Tanpa verb, kalimat tidak lengkap dan tidak bermakna!</div>
+     <p style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.6">Contoh: "I <strong>eat</strong> rice." — kata eat adalah verb. "She <strong>works</strong> hard." — works adalah verb.</p>
+     <div class="info-box">Rumus dasar: Subject + Verb + Object<br>Contoh: I (S) + eat (V) + pizza (O)</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-home"></i>Verb sehari-hari yang wajib hafal</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">eat / makan</div><div class="vid">I eat rice every day.</div><button class="speak-btn" onclick="speak('eat, I eat rice every day')">🔊</button></div>
+       <div class="vitem"><div class="ven">drink / minum</div><div class="vid">She drinks coffee.</div><button class="speak-btn" onclick="speak('drink, She drinks coffee')">🔊</button></div>
+       <div class="vitem"><div class="ven">go / pergi</div><div class="vid">We go to school.</div><button class="speak-btn" onclick="speak('go, We go to school')">🔊</button></div>
+       <div class="vitem"><div class="ven">come / datang</div><div class="vid">He comes here.</div><button class="speak-btn" onclick="speak('come, He comes here')">🔊</button></div>
+       <div class="vitem"><div class="ven">see / melihat</div><div class="vid">I see the sun.</div><button class="speak-btn" onclick="speak('see, I see the sun')">🔊</button></div>
+       <div class="vitem"><div class="ven">hear / mendengar</div><div class="vid">She hears music.</div><button class="speak-btn" onclick="speak('hear, She hears music')">🔊</button></div>
+       <div class="vitem"><div class="ven">read / membaca</div><div class="vid">They read books.</div><button class="speak-btn" onclick="speak('read, They read books')">🔊</button></div>
+       <div class="vitem"><div class="ven">write / menulis</div><div class="vid">I write a letter.</div><button class="speak-btn" onclick="speak('write, I write a letter')">🔊</button></div>
+       <div class="vitem"><div class="ven">sleep / tidur</div><div class="vid">He sleeps early.</div><button class="speak-btn" onclick="speak('sleep, He sleeps early')">🔊</button></div>
+       <div class="vitem"><div class="ven">wake up / bangun</div><div class="vid">I wake up at 6.</div><button class="speak-btn" onclick="speak('wake up, I wake up at six')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-briefcase"></i>Verb di dunia kerja & sosial</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Verb</th><th>Arti</th><th>Contoh</th><th>Dengar</th></tr>
+       <tr><td>send</td><td>kirim</td><td>I will send the report.</td><td><button class="speak-btn" onclick="speak('I will send the report')">🔊</button></td></tr>
+       <tr><td>call</td><td>menelepon</td><td>Please call me later.</td><td><button class="speak-btn" onclick="speak('Please call me later')">🔊</button></td></tr>
+       <tr><td>meet</td><td>bertemu</td><td>Let's meet at 10 AM.</td><td><button class="speak-btn" onclick="speak('Lets meet at ten AM')">🔊</button></td></tr>
+       <tr><td>help</td><td>membantu</td><td>Can you help me?</td><td><button class="speak-btn" onclick="speak('Can you help me')">🔊</button></td></tr>
+       <tr><td>check</td><td>memeriksa</td><td>Please check this file.</td><td><button class="speak-btn" onclick="speak('Please check this file')">🔊</button></td></tr>
+       <tr><td>discuss</td><td>mendiskusikan</td><td>We need to discuss this.</td><td><button class="speak-btn" onclick="speak('We need to discuss this')">🔊</button></td></tr>
+     </table></div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-puzzle"></i>Buat kalimat lengkap</div>
+     <div class="hl">Pola: I / She / He + verb + objek/keterangan</div>
+     <div class="ok-box">
+       I <strong>send</strong> the email every morning. <button class="speak-btn" onclick="speak('I send the email every morning')">🔊</button><br>
+       She <strong>reads</strong> the report carefully. <button class="speak-btn" onclick="speak('She reads the report carefully')">🔊</button><br>
+       They <strong>meet</strong> every Monday. <button class="speak-btn" onclick="speak('They meet every Monday')">🔊</button>
+     </div>
+     <div class="tip">💡 Hafal 5 verb setiap hari. Dalam 2 minggu kamu punya 70 verb!</div></div>`
+   ]},
+  {id:7,title:'Present Tenses',sub:'Simple vs Continuous',tag:'t-cyan',
+   sections:['Simple Present','Present Continuous','Kapan Dipakai?','Latihan'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-calendar"></i>Simple Present Tense</div>
+     <div class="hl">Untuk kebiasaan, fakta, dan rutinitas. Kata kunci: always, usually, often, every day.</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Pola</th><th>Contoh</th><th>Dengar</th></tr>
+       <tr><td>I/You/We/They + V1</td><td>I eat breakfast.</td><td><button class="speak-btn" onclick="speak('I eat breakfast')">🔊</button></td></tr>
+       <tr><td>He/She/It + V1+s/es</td><td>She eats breakfast.</td><td><button class="speak-btn" onclick="speak('She eats breakfast')">🔊</button></td></tr>
+     </table></div>
+     <div class="tip">⚠️ He/She/It harus tambah -s/-es! "She eat" = SALAH. "She eats" = BENAR!</div>
+     <div class="ok-box">Tambah -es untuk: go→goes, do→does, watch→watches, fix→fixes</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-activity"></i>Present Continuous Tense</div>
+     <div class="hl">Untuk aksi yang sedang terjadi SEKARANG. Kata kunci: now, right now, at the moment.</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Pola</th><th>Contoh</th><th>Dengar</th></tr>
+       <tr><td>I + am + V-ing</td><td>I am reading now.</td><td><button class="speak-btn" onclick="speak('I am reading now')">🔊</button></td></tr>
+       <tr><td>He/She/It + is + V-ing</td><td>She is working.</td><td><button class="speak-btn" onclick="speak('She is working')">🔊</button></td></tr>
+       <tr><td>You/We/They + are + V-ing</td><td>They are studying.</td><td><button class="speak-btn" onclick="speak('They are studying')">🔊</button></td></tr>
+     </table></div>
+     <div class="tip">Cara tambah -ing: <br>run → running (dobel konsonan)<br>make → making (hapus e)<br>eat → eating (biasa)</div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-git-branch"></i>Kapan dipakai?</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">Simple Present</div><div class="vid">I work at a company.<br>(rutinitas)</div></div>
+       <div class="vitem"><div class="ven">Present Continuous</div><div class="vid">I am working now.<br>(sedang terjadi)</div></div>
+     </div>
+     <div class="hl">Simple = kebiasaan. Continuous = sedang berlangsung saat ini.</div>
+     <div class="ok-box">
+       Setiap pagi: "I <strong>drink</strong> coffee." ✅<br>
+       Sekarang: "I <strong>am drinking</strong> coffee." ✅
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-pencil"></i>Latihan bedain keduanya</div>
+     <div class="ok-box">
+       1. She ___ (study) every night. → <strong>studies</strong> <button class="speak-btn" onclick="speak('She studies every night')">🔊</button><br>
+       2. He ___ (sleep) right now. → <strong>is sleeping</strong> <button class="speak-btn" onclick="speak('He is sleeping right now')">🔊</button><br>
+       3. We ___ (go) to Bali every year. → <strong>go</strong> <button class="speak-btn" onclick="speak('We go to Bali every year')">🔊</button><br>
+       4. I ___ (eat) lunch at the moment. → <strong>am eating</strong> <button class="speak-btn" onclick="speak('I am eating lunch at the moment')">🔊</button>
+     </div>
+     <div class="tip">Cara cepat: ada "now/right now/at the moment" → pakai Continuous!</div></div>`
+   ]},
+  {id:8,title:'Everyday Vocabulary',sub:'500 Kata Paling Sering Dipakai',tag:'t-red',
+   sections:['Kata Sifat','Tempat & Arah','Waktu & Hari','Ungkapan Umum'],
+   content:[
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-mood-smile"></i>Kata Sifat (Adjectives) — Wajib Hafal</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">good / bagus</div><div class="vid">This is good.</div><button class="speak-btn" onclick="speak('good, This is good')">🔊</button></div>
+       <div class="vitem"><div class="ven">bad / buruk</div><div class="vid">That is bad.</div><button class="speak-btn" onclick="speak('bad, That is bad')">🔊</button></div>
+       <div class="vitem"><div class="ven">big / besar</div><div class="vid">It is a big house.</div><button class="speak-btn" onclick="speak('big, It is a big house')">🔊</button></div>
+       <div class="vitem"><div class="ven">small / kecil</div><div class="vid">This bag is small.</div><button class="speak-btn" onclick="speak('small, This bag is small')">🔊</button></div>
+       <div class="vitem"><div class="ven">fast / cepat</div><div class="vid">The car is fast.</div><button class="speak-btn" onclick="speak('fast, The car is fast')">🔊</button></div>
+       <div class="vitem"><div class="ven">slow / lambat</div><div class="vid">This train is slow.</div><button class="speak-btn" onclick="speak('slow, This train is slow')">🔊</button></div>
+       <div class="vitem"><div class="ven">happy / senang</div><div class="vid">I am happy today.</div><button class="speak-btn" onclick="speak('happy, I am happy today')">🔊</button></div>
+       <div class="vitem"><div class="ven">tired / lelah</div><div class="vid">She is very tired.</div><button class="speak-btn" onclick="speak('tired, She is very tired')">🔊</button></div>
+       <div class="vitem"><div class="ven">beautiful / cantik</div><div class="vid">What a beautiful view!</div><button class="speak-btn" onclick="speak('beautiful, What a beautiful view')">🔊</button></div>
+       <div class="vitem"><div class="ven">difficult / sulit</div><div class="vid">This is difficult.</div><button class="speak-btn" onclick="speak('difficult, This is difficult')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-map-pin"></i>Tempat & Arah</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Bahasa Inggris</th><th>Bahasa Indonesia</th><th>Dengar</th></tr>
+       <tr><td>turn left</td><td>belok kiri</td><td><button class="speak-btn" onclick="speak('turn left')">🔊</button></td></tr>
+       <tr><td>turn right</td><td>belok kanan</td><td><button class="speak-btn" onclick="speak('turn right')">🔊</button></td></tr>
+       <tr><td>go straight</td><td>lurus terus</td><td><button class="speak-btn" onclick="speak('go straight')">🔊</button></td></tr>
+       <tr><td>near / far</td><td>dekat / jauh</td><td><button class="speak-btn" onclick="speak('near, far')">🔊</button></td></tr>
+       <tr><td>hospital</td><td>rumah sakit</td><td><button class="speak-btn" onclick="speak('hospital')">🔊</button></td></tr>
+       <tr><td>supermarket</td><td>supermarket</td><td><button class="speak-btn" onclick="speak('supermarket')">🔊</button></td></tr>
+       <tr><td>airport</td><td>bandara</td><td><button class="speak-btn" onclick="speak('airport')">🔊</button></td></tr>
+       <tr><td>hotel</td><td>hotel</td><td><button class="speak-btn" onclick="speak('hotel')">🔊</button></td></tr>
+     </table></div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-clock"></i>Waktu & Hari</div>
+     <div class="vgrid">
+       <div class="vitem"><div class="ven">Monday</div><div class="vid">Senin</div><button class="speak-btn" onclick="speak('Monday')">🔊</button></div>
+       <div class="vitem"><div class="ven">Tuesday</div><div class="vid">Selasa</div><button class="speak-btn" onclick="speak('Tuesday')">🔊</button></div>
+       <div class="vitem"><div class="ven">Wednesday</div><div class="vid">Rabu</div><button class="speak-btn" onclick="speak('Wednesday')">🔊</button></div>
+       <div class="vitem"><div class="ven">Thursday</div><div class="vid">Kamis</div><button class="speak-btn" onclick="speak('Thursday')">🔊</button></div>
+       <div class="vitem"><div class="ven">Friday</div><div class="vid">Jumat</div><button class="speak-btn" onclick="speak('Friday')">🔊</button></div>
+       <div class="vitem"><div class="ven">Weekend</div><div class="vid">Akhir pekan</div><button class="speak-btn" onclick="speak('Weekend')">🔊</button></div>
+       <div class="vitem"><div class="ven">yesterday</div><div class="vid">kemarin</div><button class="speak-btn" onclick="speak('yesterday')">🔊</button></div>
+       <div class="vitem"><div class="ven">tomorrow</div><div class="vid">besok</div><button class="speak-btn" onclick="speak('tomorrow')">🔊</button></div>
+     </div></div>`,
+    `<div class="lesson-sec"><div class="ls-title"><i class="ti ti-message-circle"></i>Ungkapan umum yang wajib hafal</div>
+     <div style="overflow-x:auto"><table class="vtable">
+       <tr><th>Ungkapan</th><th>Arti</th><th>Dengar</th></tr>
+       <tr><td>Excuse me</td><td>Permisi</td><td><button class="speak-btn" onclick="speak('Excuse me')">🔊</button></td></tr>
+       <tr><td>I'm sorry</td><td>Maaf</td><td><button class="speak-btn" onclick="speak('I am sorry')">🔊</button></td></tr>
+       <tr><td>Thank you so much</td><td>Terima kasih banyak</td><td><button class="speak-btn" onclick="speak('Thank you so much')">🔊</button></td></tr>
+       <tr><td>You're welcome</td><td>Sama-sama</td><td><button class="speak-btn" onclick="speak('You are welcome')">🔊</button></td></tr>
+       <tr><td>No problem</td><td>Tidak masalah</td><td><button class="speak-btn" onclick="speak('No problem')">🔊</button></td></tr>
+       <tr><td>Nice to meet you</td><td>Senang bertemu kamu</td><td><button class="speak-btn" onclick="speak('Nice to meet you')">🔊</button></td></tr>
+       <tr><td>I don't understand</td><td>Saya tidak mengerti</td><td><button class="speak-btn" onclick="speak('I don not understand')">🔊</button></td></tr>
+       <tr><td>Can you repeat that?</td><td>Bisa ulangi?</td><td><button class="speak-btn" onclick="speak('Can you repeat that?')">🔊</button></td></tr>
+     </table></div></div>`
+   ]}
+];
+
+const QUIZ={
+  1:[
+    {q:'Huruf H dibaca...',o:['(Ha)','(Hi)','(Eich)','(Hei)'],a:2},
+    {q:'Huruf Q dibaca seperti...',o:['Kyu','Queue (antrian)','Kwu','Que'],a:1},
+    {q:'Long sound huruf A adalah...',o:['Ah','Aa','Eim','Ei'],a:2},
+    {q:'SH pada "Shoes" terdengar...',o:['Kuat seperti bersin','Halus seperti menyuruh diam','Sama seperti CH','Seperti S biasa'],a:1},
+    {q:'Huruf W disebut...',o:['Dablu','Wai','Wi','Dabelyuu'],a:3},
+  ],
+  2:[
+    {q:'Salam yang tepat jam 14.00?',o:['Good morning','Good evening','Good night','Good afternoon'],a:3},
+    {q:'"Good night" digunakan untuk...',o:['Sapaan malam hari','Kapan saja di malam','Pamitan sebelum tidur','Pertemuan formal'],a:2},
+    {q:'"What\'s up?" levelnya...',o:['Formal','Untuk teman lama','Berbicara dengan bos','Santai / akrab'],a:3},
+    {q:'Angka 15 dibaca...',o:['Five-teen','Fiveteen','Fifty','Fifteen'],a:3},
+    {q:'Nomor 0812 dalam bahasa Inggris...',o:['Zero eight twelve','Zero-eight-one-two','O-812','Delapan ratus dua belas'],a:1},
+  ],
+  3:[
+    {q:'I ___ a student.',o:['is','are','be','am'],a:3},
+    {q:'She ___ beautiful.',o:['am','are','is','be'],a:2},
+    {q:'They ___ best friends.',o:['is','am','are','was'],a:2},
+    {q:'We ___ at school.',o:['is','am','was','are'],a:3},
+    {q:'It ___ raining outside.',o:['am','are','be','is'],a:3},
+  ],
+  4:[
+    {q:'"The pizza is delicious!" → (_) is delicious!',o:['He','She','They','It'],a:3},
+    {q:'"I saw Budi." → I saw (__) at the park.',o:['he','his','they','him'],a:3},
+    {q:'Mana kalimat yang benar?',o:['Me is happy.','My am happy.','Mine is happy.','I am happy.'],a:3},
+    {q:'"Sinta and I are sisters." → (__) are sisters.',o:['Us','Them','Her','We'],a:3},
+    {q:'Object pronoun dari "She" adalah...',o:['Hers','Her','She','Him'],a:1},
+  ],
+  5:[
+    {q:'Plural dari "Watch" adalah...',o:['Watchs','Watchies','Watchees','Watches'],a:3},
+    {q:'Plural dari "Child" adalah...',o:['Childs','Childen','Childer','Children'],a:3},
+    {q:'Plural dari "Tooth" adalah...',o:['Tooths','Teeths','Toothes','Teeth'],a:3},
+    {q:'Plural dari "Fish" adalah...',o:['Fishs','Fishes','Fishies','Fish'],a:3},
+    {q:'Mana yang benar?',o:['I have many task.','I have many taskes.','I have many taskies.','I have many tasks.'],a:3},
+  ],
+  6:[
+    {q:'Apa arti kata "send"?',o:['Menerima','Mengirim','Membuat','Menghapus'],a:1},
+    {q:'"She ___ coffee every morning." (drink)',o:['drink','drunk','drinks','drinking'],a:2},
+    {q:'Pola kalimat dasar adalah...',o:['Object + Verb + Subject','Verb + Subject + Object','Subject + Verb + Object','Object + Subject + Verb'],a:2},
+    {q:'Apa arti "discuss"?',o:['Menemukan','Mendiskusikan','Memeriksa','Mengirim'],a:1},
+    {q:'"They ___ every Monday." (meet)',o:['meets','meeting','met','meet'],a:3},
+  ],
+  7:[
+    {q:'Simple Present digunakan untuk...',o:['Masa lalu','Aksi sedang berlangsung','Kebiasaan & rutinitas','Masa depan'],a:2},
+    {q:'"She ___ (study) every night." yang benar adalah...',o:['study','studying','studies','studied'],a:2},
+    {q:'Present Continuous menggunakan pola...',o:['Subject + V1','Subject + To Be + V-ing','Subject + will + V1','Subject + V2'],a:1},
+    {q:'"I ___ (eat) lunch right now." yang benar...',o:['eat','eats','am eating','was eating'],a:2},
+    {q:'Kata kunci Present Continuous adalah...',o:['every day','yesterday','right now','last year'],a:2},
+  ],
+  8:[
+    {q:'Arti "tired" adalah...',o:['Senang','Marah','Lelah','Cantik'],a:2},
+    {q:'"Turn left" artinya...',o:['Belok kanan','Lurus terus','Belok kiri','Berhenti'],a:2},
+    {q:'Hari Rabu dalam bahasa Inggris adalah...',o:['Monday','Tuesday','Wednesday','Thursday'],a:2},
+    {q:'"Excuse me" digunakan untuk...',o:['Pamitan','Permisi / meminta perhatian','Ucapan syukur','Permintaan maaf besar'],a:1},
+    {q:'"You\'re welcome" adalah jawaban dari...',o:['I\'m sorry','Good morning','Thank you','Excuse me'],a:2},
+  ]
+};
+
+// FLASHCARD DATA
+const FLASHCARDS={
+  1:[
+    {en:'A',id:'Eim',ex:'A as in Apple'},
+    {en:'B',id:'Bi',ex:'B as in Ball'},
+    {en:'C',id:'Si',ex:'C as in Cat'},
+    {en:'SH',id:'Sh (lembut)',ex:'Shoes, Ship, Show'},
+    {en:'CH',id:'Bersin kecil',ex:'Chair, Child, Church'},
+    {en:'TH (lunak)',id:'The, This',ex:'The cat is here.'},
+    {en:'TH (keras)',id:'Think, Three',ex:'I think so.'},
+  ],
+  2:[
+    {en:'Good morning',id:'Selamat pagi',ex:'Good morning, everyone!'},
+    {en:'Good afternoon',id:'Selamat siang',ex:'Good afternoon, sir.'},
+    {en:'Good evening',id:'Selamat malam (sapa)',ex:'Good evening, how are you?'},
+    {en:'How are you?',id:'Apa kabar?',ex:'Hi! How are you today?'},
+    {en:'Eleven',id:'11',ex:'She is eleven years old.'},
+    {en:'Twenty-one',id:'21',ex:'I am twenty-one.'},
+    {en:'Thirty',id:'30',ex:'Thirty students in class.'},
+  ],
+  3:[
+    {en:'am',id:'adalah (untuk I)',ex:'I am a teacher.'},
+    {en:'is',id:'adalah (He/She/It)',ex:'He is my brother.'},
+    {en:'are',id:'adalah (You/We/They)',ex:'We are friends.'},
+    {en:"isn't",id:'bukan / tidak',ex:"She isn't here."},
+    {en:"aren't",id:'bukan / tidak (jamak)',ex:"They aren't ready."},
+  ],
+  4:[
+    {en:'I → Me',id:'Saya (subj → obj)',ex:'Call me! / I did it.'},
+    {en:'He → Him',id:'Dia laki (subj → obj)',ex:'I saw him.'},
+    {en:'She → Her',id:'Dia perempuan (subj → obj)',ex:'Tell her the news.'},
+    {en:'We → Us',id:'Kami (subj → obj)',ex:'Join us for dinner!'},
+    {en:'They → Them',id:'Mereka (subj → obj)',ex:'I like them.'},
+  ],
+  5:[
+    {en:'books',id:'buku-buku',ex:'I have three books.'},
+    {en:'children',id:'anak-anak',ex:'The children are playing.'},
+    {en:'teeth',id:'gigi-gigi',ex:'Brush your teeth!'},
+    {en:'women',id:'perempuan-perempuan',ex:'The women are talking.'},
+    {en:'feet',id:'kaki-kaki',ex:'My feet are tired.'},
+    {en:'mice',id:'tikus-tikus',ex:'I saw two mice.'},
+  ],
+  6:[
+    {en:'eat',id:'makan',ex:'I eat rice for lunch.'},
+    {en:'drink',id:'minum',ex:'She drinks water.'},
+    {en:'go',id:'pergi',ex:'Let\'s go to the park.'},
+    {en:'send',id:'mengirim',ex:'I will send you an email.'},
+    {en:'meet',id:'bertemu',ex:'Let\'s meet tomorrow.'},
+    {en:'help',id:'membantu',ex:'Can you help me?'},
+    {en:'read',id:'membaca',ex:'I read books every night.'},
+    {en:'write',id:'menulis',ex:'She writes her diary.'},
+  ],
+  7:[
+    {en:'I eat (Simple)',id:'Saya makan (kebiasaan)',ex:'I eat breakfast every day.'},
+    {en:'I am eating (Continuous)',id:'Saya sedang makan',ex:'I am eating right now.'},
+    {en:'She works',id:'Dia bekerja (rutinitas)',ex:'She works at a hospital.'},
+    {en:'She is working',id:'Dia sedang bekerja',ex:'She is working now.'},
+    {en:'every day',id:'setiap hari (Simple)',ex:'He studies every day.'},
+    {en:'right now',id:'sekarang (Continuous)',ex:'She is calling right now.'},
+  ],
+  8:[
+    {en:'good',id:'bagus / baik',ex:'This food is good!'},
+    {en:'happy',id:'senang / bahagia',ex:'I am very happy today.'},
+    {en:'tired',id:'lelah / capek',ex:'I am so tired.'},
+    {en:'beautiful',id:'cantik / indah',ex:'What a beautiful sunset!'},
+    {en:'Excuse me',id:'Permisi',ex:'Excuse me, where is the toilet?'},
+    {en:'Thank you',id:'Terima kasih',ex:'Thank you so much!'},
+    {en:'You\'re welcome',id:'Sama-sama',ex:'You\'re welcome, anytime!'},
+    {en:'airport',id:'bandara',ex:'The airport is far.'},
+    {en:'Monday',id:'Senin',ex:'The meeting is on Monday.'},
+    {en:'tomorrow',id:'besok',ex:'See you tomorrow!'},
+  ]
+};
+
+// VOCAB for kamus mini
+const VOCAB_DB=[
+  {en:'eat',id:'makan',cat:'verb',ex:'I eat rice.'},
+  {en:'drink',id:'minum',cat:'verb',ex:'She drinks water.'},
+  {en:'go',id:'pergi',cat:'verb',ex:'Let us go.'},
+  {en:'come',id:'datang',cat:'verb',ex:'Please come here.'},
+  {en:'see',id:'melihat',cat:'verb',ex:'I see the sun.'},
+  {en:'hear',id:'mendengar',cat:'verb',ex:'Can you hear me?'},
+  {en:'read',id:'membaca',cat:'verb',ex:'I read every day.'},
+  {en:'write',id:'menulis',cat:'verb',ex:'She writes a letter.'},
+  {en:'sleep',id:'tidur',cat:'verb',ex:'I sleep at 10 PM.'},
+  {en:'work',id:'bekerja',cat:'verb',ex:'He works hard.'},
+  {en:'send',id:'mengirim',cat:'verb',ex:'I will send the file.'},
+  {en:'call',id:'menelepon',cat:'verb',ex:'Please call me.'},
+  {en:'meet',id:'bertemu',cat:'verb',ex:'Let us meet tomorrow.'},
+  {en:'help',id:'membantu',cat:'verb',ex:'Can you help me?'},
+  {en:'check',id:'memeriksa',cat:'verb',ex:'Please check this.'},
+  {en:'buy',id:'membeli',cat:'verb',ex:'I want to buy coffee.'},
+  {en:'sell',id:'menjual',cat:'verb',ex:'They sell fruits.'},
+  {en:'know',id:'tahu / mengetahui',cat:'verb',ex:'I know him.'},
+  {en:'think',id:'berpikir',cat:'verb',ex:'I think it is good.'},
+  {en:'want',id:'mau / ingin',cat:'verb',ex:'I want ice cream.'},
+  {en:'good',id:'bagus / baik',cat:'adj',ex:'This is good.'},
+  {en:'bad',id:'buruk / jelek',cat:'adj',ex:'That is bad.'},
+  {en:'big',id:'besar',cat:'adj',ex:'It is a big house.'},
+  {en:'small',id:'kecil',cat:'adj',ex:'This bag is small.'},
+  {en:'fast',id:'cepat',cat:'adj',ex:'The car is fast.'},
+  {en:'slow',id:'lambat',cat:'adj',ex:'This is too slow.'},
+  {en:'happy',id:'senang / bahagia',cat:'adj',ex:'I am happy.'},
+  {en:'sad',id:'sedih',cat:'adj',ex:'She is sad today.'},
+  {en:'tired',id:'lelah / capek',cat:'adj',ex:'I am so tired.'},
+  {en:'hungry',id:'lapar',cat:'adj',ex:'I am hungry.'},
+  {en:'beautiful',id:'cantik / indah',cat:'adj',ex:'What a beautiful day!'},
+  {en:'difficult',id:'sulit / susah',cat:'adj',ex:'This is difficult.'},
+  {en:'easy',id:'mudah',cat:'adj',ex:'It is easy!'},
+  {en:'hot',id:'panas',cat:'adj',ex:'The weather is hot.'},
+  {en:'cold',id:'dingin',cat:'adj',ex:'The water is cold.'},
+  {en:'book',id:'buku',cat:'noun',ex:'I have a book.'},
+  {en:'water',id:'air',cat:'noun',ex:'Please give me water.'},
+  {en:'food',id:'makanan',cat:'noun',ex:'The food is delicious.'},
+  {en:'house',id:'rumah',cat:'noun',ex:'This is my house.'},
+  {en:'school',id:'sekolah',cat:'noun',ex:'I go to school.'},
+  {en:'office',id:'kantor',cat:'noun',ex:'She works at the office.'},
+  {en:'friend',id:'teman',cat:'noun',ex:'She is my best friend.'},
+  {en:'family',id:'keluarga',cat:'noun',ex:'I love my family.'},
+  {en:'money',id:'uang',cat:'noun',ex:'I need money.'},
+  {en:'time',id:'waktu',cat:'noun',ex:'What time is it?'},
+  {en:'hospital',id:'rumah sakit',cat:'noun',ex:'Go to the hospital.'},
+  {en:'airport',id:'bandara',cat:'noun',ex:'The airport is busy.'},
+  {en:'hotel',id:'hotel',cat:'noun',ex:'I stay at a hotel.'},
+  {en:'Monday',id:'Senin',cat:'time',ex:'See you on Monday.'},
+  {en:'tomorrow',id:'besok',cat:'time',ex:'See you tomorrow.'},
+  {en:'yesterday',id:'kemarin',cat:'time',ex:'I was sick yesterday.'},
+  {en:'Excuse me',id:'Permisi',cat:'phrase',ex:'Excuse me, can I pass?'},
+  {en:'Thank you',id:'Terima kasih',cat:'phrase',ex:'Thank you so much!'},
+  {en:"You're welcome",id:'Sama-sama',cat:'phrase',ex:"You're welcome!"},
+  {en:"I'm sorry",id:'Maaf',cat:'phrase',ex:"I'm sorry for that."},
+  {en:'No problem',id:'Tidak masalah',cat:'phrase',ex:'No problem at all!'},
+  {en:'Nice to meet you',id:'Senang bertemu kamu',cat:'phrase',ex:'Nice to meet you!'},
+];
+
+const CAT_COLORS={verb:'t-blue',adj:'t-green',noun:'t-purple',time:'t-amber',phrase:'t-teal'};
+const CAT_LABEL={verb:'Kata Kerja',adj:'Kata Sifat',noun:'Kata Benda',time:'Waktu',phrase:'Ungkapan'};
+
+const DAILY_QUOTES=[
+  {text:"Every day is a new opportunity to improve your English. Start with one word!",src:"— Derm English"},
+  {text:"The secret of getting ahead is getting started. So open a chapter now!",src:"— Mark Twain (adapted)"},
+  {text:"You don't have to be great to start, but you have to start to be great.",src:"— Zig Ziglar"},
+  {text:"An investment in knowledge pays the best interest.",src:"— Benjamin Franklin"},
+  {text:"Learning a language is like training a muscle — the more you practice, the stronger it gets.",src:"— Derm English"},
+  {text:"Don't be afraid of making mistakes. They are part of the learning process!",src:"— Derm English"},
+  {text:"Small daily improvements are the key to staggering long-term results.",src:"— Derm English"},
+];
+
+const RANKS=[
+  {min:0,max:99,name:'Pemula',icon:'ti-seedling'},
+  {min:100,max:299,name:'Learner',icon:'ti-book'},
+  {min:300,max:599,name:'Explorer',icon:'ti-compass'},
+  {min:600,max:999,name:'Communicator',icon:'ti-message-circle'},
+  {min:1000,max:1999,name:'Fluent',icon:'ti-star'},
+  {min:2000,max:9999,name:'Master',icon:'ti-crown'},
+];
+
+const BAB_LABELS={'':"Umum",'1':'Bab 1','2':'Bab 2','3':'Bab 3','4':'Bab 4','5':'Bab 5','6':'Bab 6','7':'Bab 7','8':'Bab 8'};
+const BAB_TAGS={'':'t-gray','1':'t-blue','2':'t-green','3':'t-purple','4':'t-teal','5':'t-amber','6':'t-pink','7':'t-cyan','8':'t-red'};
+
+let S={};let curCh=1;let editNoteId=null;
+let QS={ch:null,qs:[],cur:0,score:0,answered:false};
+let FC={ch:null,cards:[],cur:0};
+let timerInterval=null,timerSec=0,timerRunning=false;
+
+// ==================== UTILS ====================
+function load(){
+  try{const r=localStorage.getItem('de_v5');if(r)S=JSON.parse(r);}catch(e){}
+  S.streak=S.streak||0;S.xp=S.xp||0;S.ci=S.ci||[];
+  S.done=S.done||{};S.prog=S.prog||{};S.qs=S.qs||{};S.notes=S.notes||[];
+  S.totalTime=S.totalTime||0;S.quizDone=S.quizDone||0;S.fcDone=S.fcDone||0;
+}
+function save(){localStorage.setItem('de_v5',JSON.stringify(S));}
+function today(){return new Date().toISOString().split('T')[0];}
+function prevDay(d){const x=new Date(d);x.setDate(x.getDate()-1);return x.toISOString().split('T')[0];}
+function calcStreak(){
+  if(!S.ci.length)return 0;
+  const t=today(),sorted=[...new Set(S.ci)].sort().reverse();
+  if(sorted[0]!==t&&sorted[0]!==prevDay(t))return 0;
+  let n=0,cur=sorted[0]===t?t:prevDay(t);
+  for(const d of sorted){if(d===cur){n++;cur=prevDay(cur);}else if(d<cur)break;}
+  return n;
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2400);}
+function fmtDate(ts){const d=new Date(ts);return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();}
+function escHtml(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function getRank(xp){return RANKS.find(r=>xp>=r.min&&xp<=r.max)||RANKS[RANKS.length-1];}
+function getLevel(xp){return Math.floor(xp/100)+1;}
+function getLevelProgress(xp){const cur=xp%100;return{cur,max:100,pct:cur};}
+
+// ==================== TTS ====================
+function speak(text){
+  if(!window.speechSynthesis)return toast('Browser tidak mendukung TTS');
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='en-US';u.rate=0.85;
+  window.speechSynthesis.speak(u);
+}
+
+// ==================== TIMER ====================
+function toggleTimer(){
+  const btn=document.getElementById('timer-btn');
+  if(timerRunning){
+    clearInterval(timerInterval);timerRunning=false;
+    btn.innerHTML='<i class="ti ti-player-play"></i>';
+    S.totalTime=(S.totalTime||0)+timerSec;save();
+  }else{
+    timerRunning=true;
+    btn.innerHTML='<i class="ti ti-player-pause"></i>';
+    timerInterval=setInterval(()=>{
+      timerSec++;
+      const m=Math.floor(timerSec/60),s=timerSec%60;
+      document.getElementById('study-timer-disp').textContent=m+':'+(s<10?'0':'')+s;
+    },1000);
+  }
+}
+function resetTimer(){
+  clearInterval(timerInterval);timerRunning=false;timerSec=0;
+  const btn=document.getElementById('timer-btn');
+  if(btn)btn.innerHTML='<i class="ti ti-player-play"></i>';
+  const disp=document.getElementById('study-timer-disp');
+  if(disp)disp.textContent='0:00';
+}
+
+// ==================== NAV ====================
+function nav(sc){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('on'));
+  document.getElementById('screen-'+sc).classList.add('on');
+  const btn=document.getElementById('bn-'+sc);if(btn)btn.classList.add('on');
+  if(sc==='progress')renderProgress();
+  if(sc==='quiz')renderQuizPicker();
+  if(sc==='notes')renderNotes();
+  if(sc==='flash')renderFlashPicker();
+  if(sc==='vocab')renderVocabSearch();
+  if(sc!=='learn'){
+    if(timerRunning)toggleTimer();
+    resetTimer();
+  }
+  window.scrollTo(0,0);
+}
+
+// ==================== HOME ====================
+function doCheckIn(){
+  const t=today();
+  if(S.ci.includes(t)){toast('Sudah check-in hari ini!');return;}
+  S.ci.push(t);S.xp+=10;S.streak=calcStreak();save();renderHome();toast('Check-in berhasil! +10 XP 🔥');
+}
+
+function renderHome(){
+  const streak=calcStreak();S.streak=streak;
+  document.getElementById('s-streak').textContent=streak;
+  document.getElementById('s-xp').textContent=S.xp;
+  const dc=Object.values(S.done).filter(Boolean).length;
+  document.getElementById('s-done').textContent=dc+'/'+CHAPTERS.length;
+  document.getElementById('streak-num').textContent=streak;
+  document.getElementById('xp-nav').textContent=S.xp;
+  const rank=getRank(S.xp),lv=getLevel(S.xp),lp=getLevelProgress(S.xp);
+  document.getElementById('rank-badge').innerHTML=`<i class="ti ${rank.icon}"></i> ${rank.name}`;
+  document.getElementById('level-num').textContent=lv;
+  document.getElementById('level-bar').style.width=lp.pct+'%';
+  document.getElementById('level-xp-cur').textContent=lp.cur;
+  document.getElementById('level-xp-max').textContent=lp.max;
+  renderHabit();renderChGrid();
+  const btn=document.getElementById('checkin-btn');
+  const done=S.ci.includes(today());
+  btn.disabled=done;
+  btn.innerHTML=done?'<i class="ti ti-check"></i> Sudah Check-in Hari Ini ✅':'<i class="ti ti-check"></i> Check-in Hari Ini (+10 XP)';
+  renderDailyQuote();
+}
+
+function renderDailyQuote(){
+  const idx=new Date().getDay()%DAILY_QUOTES.length;
+  const q=DAILY_QUOTES[idx];
+  document.getElementById('daily-quote').innerHTML=`<div class="quote-card"><div class="quote-text">"${q.text}"</div><div class="quote-src">${q.src}</div></div>`;
+}
+
+function renderHabit(){
+  const wrap=document.getElementById('habit-row');
+  const days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+  const now=new Date();let h='';
+  for(let i=6;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i);
+    const ds=d.toISOString().split('T')[0];
+    const cls=S.ci.includes(ds)?'done':i===0?'today':'';
+    h+=`<div class="h-day ${cls}"><span>${days[d.getDay()]}</span><span class="h-day-n">${d.getDate()}</span></div>`;
+  }
+  wrap.innerHTML=h;
+}
+
+function renderChGrid(){
+  document.getElementById('ch-grid').innerHTML=CHAPTERS.map(ch=>{
+    const prog=S.prog[ch.id]||0,done=S.done[ch.id];
+    return `<div class="ch-card" onclick="openCh(${ch.id})">
+      <span class="ch-tag ${ch.tag}">Bab ${ch.id}</span>${done?'<span class="ch-done">✅ Selesai</span>':''}
+      <div class="ch-title">${ch.title}</div>
+      <div class="ch-sub">${ch.sub}</div>
+      <div class="ch-bar-wrap"><div class="ch-bar" style="width:${prog}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ==================== LEARN ====================
+function openCh(id){
+  curCh=id;const ch=CHAPTERS.find(c=>c.id===id);
+  nav('learn');
+  document.getElementById('lesson-title').textContent='Bab '+id+': '+ch.title;
+  document.getElementById('lesson-sub').textContent=ch.sub;
+  const tabs=document.getElementById('lesson-tabs');
+  tabs.innerHTML=ch.sections.map((s,i)=>`<button class="tab${i===0?' on':''}" onclick="showSec(${id},${i},this)">${s}</button>`).join('');
+  showSec(id,0,tabs.querySelector('.tab'));
+}
+
+function showSec(chId,idx,btn){
+  const ch=CHAPTERS.find(c=>c.id===chId);
+  document.querySelectorAll('#lesson-tabs .tab').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('lesson-body').innerHTML=ch.content[idx];
+  const p=Math.round(((idx+1)/ch.sections.length)*100);
+  if(!S.prog[chId]||S.prog[chId]<p){S.prog[chId]=p;save();renderChGrid();}
+}
+
+function markDone(){
+  if(!curCh)return;
+  if(!S.done[curCh]){S.done[curCh]=true;S.xp+=50;S.prog[curCh]=100;save();renderHome();toast('Bab '+curCh+' selesai! +50 XP 🎉');}
+  else toast('Bab ini sudah selesai!');
+}
+function goQuizFromLearn(){nav('quiz');startQuiz(curCh);}
+function goFlashcardFromLearn(){nav('flash');startFlash(curCh);}
+function openNoteFromLearn(){nav('notes');openNewNote(String(curCh));}
+
+// ==================== QUIZ ====================
+function renderQuizPicker(){
+  document.getElementById('quiz-ch-btns').innerHTML=CHAPTERS.map(ch=>`<button class="tab" onclick="startQuiz(${ch.id})">Bab ${ch.id}</button>`).join('');
+  document.getElementById('quiz-area').innerHTML='<div style="text-align:center;padding:32px;color:var(--muted);font-size:13px">Pilih bab untuk mulai kuis</div>';
+  document.getElementById('qbar').style.width='0%';
+  document.getElementById('qctr').textContent='';
+}
+
+function startQuiz(chId){
+  QS={ch:chId,qs:[...QUIZ[chId]],cur:0,score:0,answered:false};
+  document.getElementById('quiz-sub').textContent='Bab '+chId+': '+CHAPTERS[chId-1].title;
+  document.querySelectorAll('#quiz-ch-btns .tab').forEach((b,i)=>b.classList.toggle('on',CHAPTERS[i].id===chId));
+  S.quizDone=(S.quizDone||0)+1;save();
+  renderQ();
+}
+
+function renderQ(){
+  const{qs,cur}=QS,total=qs.length;
+  document.getElementById('qbar').style.width=Math.round((cur/total)*100)+'%';
+  document.getElementById('qctr').textContent='Soal '+(cur+1)+' / '+total;
+  if(cur>=total){renderResult();return;}
+  const q=qs[cur];QS.answered=false;
+  document.getElementById('quiz-area').innerHTML=`<div class="quiz-card">
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">${q.o.map((o,i)=>`<button class="qopt" onclick="answer(${i})" id="qo${i}">${o}</button>`).join('')}</div>
+    <div class="qfb" id="qfb"></div>
+    <div class="qnext" id="qnext"><button class="btn primary" onclick="nextQ()"><i class="ti ti-arrow-right"></i> Lanjut</button></div>
+  </div>`;
+}
+
+function answer(idx){
+  if(QS.answered)return;QS.answered=true;
+  const q=QS.qs[QS.cur],ok=idx===q.a;
+  document.querySelectorAll('.qopt').forEach(o=>o.classList.add('off'));
+  document.getElementById('qo'+idx).classList.add(ok?'correct':'wrong');
+  if(!ok)document.getElementById('qo'+q.a).classList.add('correct');
+  const fb=document.getElementById('qfb');fb.className='qfb show '+(ok?'ok':'fail');
+  fb.innerHTML=ok?'✅ Benar! +10 XP':'❌ Kurang tepat. Jawaban: <strong>'+q.o[q.a]+'</strong>';
+  if(ok){QS.score++;S.xp+=10;save();document.getElementById('s-xp').textContent=S.xp;document.getElementById('xp-nav').textContent=S.xp;}
+  document.getElementById('qnext').classList.add('show');
+}
+function nextQ(){QS.cur++;renderQ();}
+
+function renderResult(){
+  const{score,qs,ch}=QS,total=qs.length,pct=Math.round((score/total)*100);
+  document.getElementById('qbar').style.width='100%';
+  document.getElementById('qctr').textContent='Selesai!';
+  if(!S.qs[ch]||S.qs[ch]<pct){S.qs[ch]=pct;if(pct===100){S.xp+=20;toast('Perfect score! +20 XP bonus! 🌟');}save();}
+  const msg=pct===100?'🏆 Perfect! Luar biasa!':pct>=80?'🎯 Hampir sempurna!':pct>=60?'💪 Bagus, terus berlatih!':'📚 Yuk review materinya lagi.';
+  const medal=pct===100?'🥇':pct>=80?'🥈':pct>=60?'🥉':'📝';
+  document.getElementById('quiz-area').innerHTML=`<div class="result-wrap">
+    <div style="font-size:48px;margin-bottom:8px">${medal}</div>
+    <div class="result-score">${score}/${total}</div>
+    <div style="font-size:13px;color:var(--muted);margin-top:4px">${pct}% benar</div>
+    <div style="font-size:14px;color:var(--text);margin-top:6px">${msg}</div>
+    <div class="result-actions">
+      <button class="btn primary" onclick="startQuiz(${ch})"><i class="ti ti-refresh"></i> Ulangi</button>
+      <button class="btn" onclick="openCh(${ch})"><i class="ti ti-book"></i> Review Materi</button>
+      <button class="btn cyan" onclick="startFlash(${ch})"><i class="ti ti-cards"></i> Flashcard</button>
+    </div>
+  </div>`;
+}
+
+// ==================== FLASHCARD ====================
+function renderFlashPicker(){
+  document.getElementById('fc-ch-btns').innerHTML=CHAPTERS.map(ch=>`<button class="tab" onclick="startFlash(${ch.id})">Bab ${ch.id}</button>`).join('');
+  document.getElementById('fc-area').innerHTML='<div style="text-align:center;padding:40px;color:var(--muted);font-size:13px">Pilih bab untuk mulai flashcard</div>';
+}
+
+function startFlash(chId){
+  FC={ch:chId,cards:[...FLASHCARDS[chId]||[]],cur:0};
+  document.querySelectorAll('#fc-ch-btns .tab').forEach((b,i)=>b.classList.toggle('on',CHAPTERS[i].id===chId));
+  renderFlashCard();
+}
+
+function renderFlashCard(){
+  if(!FC.cards.length){document.getElementById('fc-area').innerHTML='<div style="text-align:center;padding:40px;color:var(--muted)">Belum ada flashcard untuk bab ini.</div>';return;}
+  const card=FC.cards[FC.cur];
+  document.getElementById('fc-area').innerHTML=`
+    <div class="fc-container" id="fc-wrap">
+      <div class="fc-inner" id="fc-inner" onclick="flipCard()">
+        <div class="fc-front">
+          <div class="fc-word">${escHtml(card.en)}</div>
+          <div class="fc-hint">Klik untuk lihat arti</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-translation">${escHtml(card.id)}</div>
+          <div class="fc-example">"${escHtml(card.ex)}"</div>
+          <button class="speak-btn" style="margin-top:10px" onclick="event.stopPropagation();speak('${card.en.replace(/'/g,"\\'")}')">🔊 Dengar</button>
+        </div>
+      </div>
+    </div>
+    <div class="fc-tap-hint">👆 Klik kartu untuk flip</div>
+    <div class="fc-nav">
+      <button class="btn btn-sm" onclick="fcNav(-1)" ${FC.cur===0?'disabled':''}><i class="ti ti-arrow-left"></i> Prev</button>
+      <div class="fc-counter">${FC.cur+1} / ${FC.cards.length}</div>
+      <button class="btn btn-sm primary" onclick="fcNav(1)" ${FC.cur===FC.cards.length-1?'disabled':''}><i class="ti ti-arrow-right"></i> Next</button>
+    </div>
+    <div class="fc-rating">
+      <button class="btn btn-sm danger" onclick="fcRate('hard')">😅 Susah</button>
+      <button class="btn btn-sm" onclick="fcRate('ok')">🙂 Lumayan</button>
+      <button class="btn btn-sm success" onclick="fcRate('easy')">😎 Mudah</button>
+    </div>
+  `;
+}
+
+function flipCard(){document.getElementById('fc-inner').classList.toggle('flipped');}
+
+function fcNav(dir){
+  FC.cur=Math.max(0,Math.min(FC.cards.length-1,FC.cur+dir));
+  S.fcDone=(S.fcDone||0)+1;save();
+  renderFlashCard();
+}
+
+function fcRate(level){
+  if(level==='hard'){FC.cards.push(FC.cards[FC.cur]);}
+  S.xp+=level==='easy'?5:level==='ok'?3:1;save();
+  document.getElementById('xp-nav').textContent=S.xp;
+  toast(level==='easy'?'+5 XP 😎':level==='ok'?'+3 XP 🙂':'+1 XP 😅');
+  fcNav(1);
+}
+
+// ==================== VOCAB ====================
+function renderVocabSearch(){
+  const q=(document.getElementById('vocab-search-input').value||'').toLowerCase().trim();
+  const results=document.getElementById('vocab-results');
+  if(!q){
+    results.innerHTML='<div style="text-align:center;padding:30px;color:var(--muted);font-size:13px">Ketik kata untuk mencari...</div>';
+    return;
+  }
+  const found=VOCAB_DB.filter(v=>v.en.toLowerCase().includes(q)||v.id.toLowerCase().includes(q)).slice(0,20);
+  if(!found.length){results.innerHTML='<div style="text-align:center;padding:30px;color:var(--muted);font-size:13px">Kata tidak ditemukan. Coba kata lain.</div>';return;}
+  results.innerHTML=found.map(v=>`<div class="vocab-item">
+    <span class="vocab-cat ${CAT_COLORS[v.cat]||'t-gray'}">${CAT_LABEL[v.cat]||v.cat}</span>
+    <div style="flex:1">
+      <div class="vocab-en">${escHtml(v.en)}</div>
+      <div class="vocab-id">${escHtml(v.id)}</div>
+      <div style="font-size:11px;color:var(--hint);font-style:italic;margin-top:2px">"${escHtml(v.ex)}"</div>
+    </div>
+    <button class="speak-btn" onclick="speak('${v.en.replace(/'/g,"\\'")}')">🔊</button>
+  </div>`).join('');
+}
+
+// ==================== NOTES ====================
+function openNewNote(babVal){
+  editNoteId=null;
+  document.getElementById('modal-title').textContent='Catatan Baru';
+  document.getElementById('note-title-input').value='';
+  document.getElementById('note-bab-select').value=babVal||'';
+  document.getElementById('note-content-input').value='';
+  document.getElementById('note-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('note-title-input').focus(),100);
+}
+function openEditNote(id){
+  const note=S.notes.find(n=>n.id===id);if(!note)return;
+  editNoteId=id;
+  document.getElementById('modal-title').textContent='Edit Catatan';
+  document.getElementById('note-title-input').value=note.title;
+  document.getElementById('note-bab-select').value=note.bab||'';
+  document.getElementById('note-content-input').value=note.content;
+  document.getElementById('note-modal').classList.add('show');
+  setTimeout(()=>document.getElementById('note-title-input').focus(),100);
+}
+function closeModal(){document.getElementById('note-modal').classList.remove('show');editNoteId=null;}
+function saveNote(){
+  const title=document.getElementById('note-title-input').value.trim();
+  const content=document.getElementById('note-content-input').value.trim();
+  const bab=document.getElementById('note-bab-select').value;
+  if(!title&&!content){toast('Tulis sesuatu dulu!');return;}
+  if(editNoteId){
+    const idx=S.notes.findIndex(n=>n.id===editNoteId);
+    if(idx>-1){S.notes[idx]={...S.notes[idx],title:title||'(tanpa judul)',content,bab,updatedAt:Date.now()};}
+    toast('Catatan diperbarui!');
+  }else{
+    S.notes.unshift({id:Date.now().toString(),title:title||'(tanpa judul)',content,bab,createdAt:Date.now(),updatedAt:Date.now()});
+    toast('Catatan disimpan! 📝');
+  }
+  save();closeModal();renderNotes();
+}
+function deleteNote(id){
+  if(!confirm('Hapus catatan ini?'))return;
+  S.notes=S.notes.filter(n=>n.id!==id);save();renderNotes();toast('Catatan dihapus.');
+}
+function toggleNote(id){
+  const el=document.getElementById('nc-'+id);if(el)el.classList.toggle('expanded');
+}
+function renderNotes(){
+  const search=(document.getElementById('note-search').value||'').toLowerCase();
+  const filter=document.getElementById('note-filter').value;
+  let notes=S.notes||[];
+  if(search)notes=notes.filter(n=>(n.title+n.content).toLowerCase().includes(search));
+  if(filter&&document.getElementById('note-filter').selectedIndex>0){
+    notes=notes.filter(n=>(n.bab||'')===filter);
+  }
+  const wrap=document.getElementById('notes-list');
+  if(!notes.length){
+    wrap.innerHTML=`<div class="note-empty"><i class="ti ti-notes" style="font-size:32px;display:block;margin-bottom:8px;color:var(--hint)"></i>${S.notes.length?'Tidak ada catatan yang cocok.':'Belum ada catatan. Buat yang pertama!'}</div>`;
+    return;
+  }
+  wrap.innerHTML=notes.map(n=>`<div class="note-card" id="nc-${n.id}">
+    <div onclick="toggleNote('${n.id}')">
+      <div class="note-meta">
+        <span class="note-tag ${BAB_TAGS[n.bab||'']}">${BAB_LABELS[n.bab||'']}</span>
+        <span class="note-date">${fmtDate(n.updatedAt)}</span>
+      </div>
+      <div class="note-title">${escHtml(n.title)}</div>
+      <div class="note-preview">${escHtml(n.content)}</div>
+    </div>
+    <div class="note-body">
+      <div style="font-size:13px;color:var(--text);line-height:1.7;white-space:pre-wrap">${escHtml(n.content)}</div>
+      <div class="note-actions">
+        <button class="btn btn-icon" onclick="openEditNote('${n.id}')" title="Edit"><i class="ti ti-edit"></i></button>
+        <button class="btn btn-icon danger" onclick="deleteNote('${n.id}')" title="Hapus"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>
+  </div>`).join('');
+}
+
+// ==================== PROGRESS ====================
+function renderProgress(){
+  const rank=getRank(S.xp),lv=getLevel(S.xp),lp=getLevelProgress(S.xp);
+  document.getElementById('rank-badge-prog').innerHTML=`<i class="ti ${rank.icon}"></i> ${rank.name}`;
+  document.getElementById('prog-level').textContent=lv;
+  document.getElementById('prog-level-bar').style.width=lp.pct+'%';
+  document.getElementById('prog-total-xp').textContent=S.xp;
+
+  document.getElementById('prog-ch-list').innerHTML=CHAPTERS.map(ch=>{
+    const p=S.prog[ch.id]||0,qs=S.qs[ch.id]||0;
+    return `<div class="prog-ch">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <div style="font-size:14px;font-weight:500;color:var(--text)">Bab ${ch.id}: ${ch.title}</div>
+        <span style="font-size:12px;color:var(--muted)">${p}%</span>
+      </div>
+      <div class="prog-bar-wrap"><div class="prog-bar" style="width:${p}%"></div></div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">Kuis terbaik: ${qs}%</div>
+    </div>`;
+  }).join('');
+
+  const now=new Date();let cal='';
+  for(let i=29;i>=0;i--){
+    const d=new Date(now);d.setDate(d.getDate()-i);
+    const ds=d.toISOString().split('T')[0];
+    const cls=S.ci.includes(ds)?'done':i===0?'today':'';
+    cal+=`<div class="cal-d ${cls}">${d.getDate()}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=cal;
+
+  const streak=calcStreak(),dc=Object.values(S.done).filter(Boolean).length;
+  const badges=[
+    {e:streak>=1,icon:'ti-flame',label:'Check-in pertama'},
+    {e:streak>=7,icon:'ti-bolt',label:'7 hari streak'},
+    {e:streak>=30,icon:'ti-crown',label:'30 hari streak'},
+    {e:dc>=1,icon:'ti-book',label:'Bab pertama selesai'},
+    {e:dc>=5,icon:'ti-trophy',label:'Master 5 bab'},
+    {e:dc>=8,icon:'ti-star',label:'Tamat semua bab!'},
+    {e:S.xp>=100,icon:'ti-star',label:'100 XP'},
+    {e:S.xp>=500,icon:'ti-stars',label:'500 XP'},
+    {e:S.xp>=1000,icon:'ti-crown',label:'1000 XP'},
+    {e:Object.values(S.qs).some(s=>s===100),icon:'ti-circle-check',label:'Perfect kuis'},
+    {e:(S.notes||[]).length>=5,icon:'ti-notes',label:'5 catatan dibuat'},
+    {e:(S.fcDone||0)>=50,icon:'ti-cards',label:'50 flashcard dilihat'},
+  ];
+  document.getElementById('badge-grid').innerHTML=badges.map(b=>`<div class="bdg${b.e?' earned':''}"><i class="ti ${b.icon}" style="font-size:15px"></i>${b.label}</div>`).join('');
+
+  const totalMins=Math.floor((S.totalTime||0)/60);
+  document.getElementById('stat-total-time').textContent=totalMins>=60?Math.floor(totalMins/60)+'j '+totalMins%60+'m':totalMins+'m';
+  document.getElementById('stat-quiz-done').textContent=S.quizDone||0;
+  document.getElementById('stat-fc-done').textContent=S.fcDone||0;
+  document.getElementById('stat-notes').textContent=(S.notes||[]).length;
+}
+
+function resetData(){localStorage.removeItem('de_v5');S={};load();renderHome();nav('home');toast('Data direset.');}
+
+// ==================== INIT ====================
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+document.getElementById('note-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+load();renderHome();renderQuizPicker();renderNotes();renderVocabSearch();
+</script>
+</body>
+</html>
